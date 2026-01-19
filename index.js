@@ -1,6 +1,6 @@
 const MongoClient = require("mongodb").MongoClient;
 
-const MONGO_URL = process.env.MONGO_URL || "mongodb://localhost:27017";
+const MONGO_URL = process.env.MONGO_URL || "mongodb://localhost:27017/?replicaSet=rs0&directConnection=true";
 const DB_NAME = "testdb";
 const COLLECTION_NAME = "test_collection";
 
@@ -21,10 +21,7 @@ async function connectToMongo() {
   log("Attempting to connect to MongoDB...");
 
   try {
-    client = await MongoClient.connect(MONGO_URL, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
+    client = await MongoClient.connect(MONGO_URL);
 
     log("Connected to MongoDB successfully");
     db = client.db(DB_NAME);
@@ -98,7 +95,8 @@ process.on("SIGINT", async () => {
 });
 
 async function main() {
-  log("MongoDB Driver Version: 3.3.0-beta2");
+  const driverVersion = require("mongodb/package.json").version;
+  log("MongoDB Driver Version: " + driverVersion);
   log("Node.js Version: " + process.version);
 
   try {

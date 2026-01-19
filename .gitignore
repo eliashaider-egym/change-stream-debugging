@@ -1,4 +1,5 @@
 node_modules/
-*.log
+test.log
 .env
 .DS_Store
+out/
