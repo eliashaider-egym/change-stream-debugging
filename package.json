@@ -1,0 +1,16 @@
+{
+  "name": "change-stream-debugging",
+  "version": "1.0.0",
+  "description": "Debug MongoDB change stream onClose behavior during maintenance",
+  "main": "index.js",
+  "engines": {
+    "node": "18.x"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "test": "node index.js"
+  },
+  "dependencies": {
+    "mongodb": "^3.3.0-beta2"
+  }
+}
