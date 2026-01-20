@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   mongodb:
-    image: mongo:4.4
+    image: mongo:8.0
     container_name: mongodb-changestream-test
     ports:
       - "27017:27017"
@@ -12,13 +12,13 @@ services:
     volumes:
       - mongodb_data:/data/db
     healthcheck:
-      test: echo 'db.runCommand("ping").ok' | mongo localhost:27017/testdb --quiet
+      test: mongosh localhost:27017/testdb --quiet --eval 'db.runCommand("ping").ok'
       interval: 10s
       timeout: 5s
       retries: 5
 
   mongodb-init:
-    image: mongo:4.4
+    image: mongo:8.0
     container_name: mongodb-init
     depends_on:
       - mongodb
@@ -26,7 +26,7 @@ services:
     command: >
       bash -c "
         sleep 10 &&
-        mongo --host mongodb:27017 --eval '
+        mongosh --host mongodb:27017 --eval '
           rs.initiate({
             _id: \"rs0\",
             members: [

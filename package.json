@@ -11,6 +11,6 @@
     "test": "node index.js"
   },
   "dependencies": {
-    "mongodb": "^3.3.0-beta2"
+    "mongodb": "^7.0.0"
   }
 }
