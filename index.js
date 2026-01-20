@@ -1,6 +1,8 @@
 const MongoClient = require("mongodb").MongoClient;
 
-const MONGO_URL = process.env.MONGO_URL || "mongodb://localhost:27017/?replicaSet=rs0&directConnection=true";
+const MONGO_URL =
+  process.env.MONGO_URL ||
+  "mongodb://localhost:27017/?replicaSet=rs0&directConnection=true";
 const DB_NAME = "testdb";
 const COLLECTION_NAME = "test_collection";
 
@@ -50,7 +52,7 @@ function setupChangeStream() {
   });
 
   changeStream.on("close", () => {
-    log("⚫️ CLOSE EVENT TRIGGERED - This is what we are testing!");
+    log("⚫️ CLOSE EVENT TRIGGERED");
     log("Change stream has been closed");
   });
 
